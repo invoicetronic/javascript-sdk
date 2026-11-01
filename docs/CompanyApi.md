@@ -19,7 +19,7 @@ Method | HTTP request | Description
 
 List companies
 
-Retrieve a paginated list of companies. Results can be filtered by free-text search (&#x60;q&#x60;) across name, VAT number, and fiscal code.  **Companies** are the entities that send and receive invoices. They are automatically created from invoice data when invoices are sent or received.  A company&#39;s &#x60;vat&#x60; and &#x60;fiscal_code&#x60; are unique platform-wide, not just within your account: incoming invoices are routed to their owner by VAT number alone, so a company belongs to one account at a time. Registering a company that is already active under another account is therefore not possible, and that account is not disclosed to you. Moving a company to your account is a transfer: contact support with the company&#39;s written authorization. 
+Retrieve a paginated list of companies. Results can be filtered by free-text search (&#x60;q&#x60;) across name, VAT number, and fiscal code.  **Companies** are the entities that send and receive invoices. They are automatically created from invoice data when invoices are sent or received.  A company&#39;s &#x60;vat&#x60; and &#x60;fiscal_code&#x60; are unique platform-wide, not just within your account: incoming invoices are routed to their owner by VAT number, or by fiscal code when the invoice has none, so a company belongs to one account at a time. Registering a company that is already active under another account is therefore not possible, and that account is not disclosed to you. Moving a company to your account is a transfer: contact support with the company&#39;s written authorization.  Entities that only have a fiscal code, such as non-profit associations and parishes, are registered with &#x60;fiscal_code&#x60; alone and no &#x60;vat&#x60;. When &#x60;fiscal_code&#x60; is omitted it is derived from &#x60;vat&#x60;. 
 
 ### Example
 
@@ -67,7 +67,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 
 ## companyIdDelete
@@ -76,7 +76,7 @@ Name | Type | Description  | Notes
 
 Delete a company
 
-Delete a company by its internal id.  **Companies** are the entities that send and receive invoices. They are automatically created from invoice data when invoices are sent or received.  A company&#39;s &#x60;vat&#x60; and &#x60;fiscal_code&#x60; are unique platform-wide, not just within your account: incoming invoices are routed to their owner by VAT number alone, so a company belongs to one account at a time. Registering a company that is already active under another account is therefore not possible, and that account is not disclosed to you. Moving a company to your account is a transfer: contact support with the company&#39;s written authorization.   **Warning:** Deleting a company will permanently remove all associated data, including sent invoices, received invoices, invoice updates from SDI, logs, and webhooks.  If the company has any linked invoices, you must explicitly confirm deletion by adding &#x60;?force&#x3D;true&#x60; to the request. Without this parameter, the API will return &#x60;409 Conflict&#x60; with details about the linked data.
+Delete a company by its internal id.  **Companies** are the entities that send and receive invoices. They are automatically created from invoice data when invoices are sent or received.  A company&#39;s &#x60;vat&#x60; and &#x60;fiscal_code&#x60; are unique platform-wide, not just within your account: incoming invoices are routed to their owner by VAT number, or by fiscal code when the invoice has none, so a company belongs to one account at a time. Registering a company that is already active under another account is therefore not possible, and that account is not disclosed to you. Moving a company to your account is a transfer: contact support with the company&#39;s written authorization.  Entities that only have a fiscal code, such as non-profit associations and parishes, are registered with &#x60;fiscal_code&#x60; alone and no &#x60;vat&#x60;. When &#x60;fiscal_code&#x60; is omitted it is derived from &#x60;vat&#x60;.   **Warning:** Deleting a company will permanently remove all associated data, including sent invoices, received invoices, invoice updates from SDI, logs, and webhooks.  If the company has any linked invoices, you must explicitly confirm deletion by adding &#x60;?force&#x3D;true&#x60; to the request. Without this parameter, the API will return &#x60;409 Conflict&#x60; with details about the linked data.
 
 ### Example
 
@@ -120,7 +120,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 
 ## companyIdGet
@@ -129,7 +129,7 @@ Name | Type | Description  | Notes
 
 Get a company by id
 
-Retrieve a company by its internal id.  **Companies** are the entities that send and receive invoices. They are automatically created from invoice data when invoices are sent or received.  A company&#39;s &#x60;vat&#x60; and &#x60;fiscal_code&#x60; are unique platform-wide, not just within your account: incoming invoices are routed to their owner by VAT number alone, so a company belongs to one account at a time. Registering a company that is already active under another account is therefore not possible, and that account is not disclosed to you. Moving a company to your account is a transfer: contact support with the company&#39;s written authorization. 
+Retrieve a company by its internal id.  **Companies** are the entities that send and receive invoices. They are automatically created from invoice data when invoices are sent or received.  A company&#39;s &#x60;vat&#x60; and &#x60;fiscal_code&#x60; are unique platform-wide, not just within your account: incoming invoices are routed to their owner by VAT number, or by fiscal code when the invoice has none, so a company belongs to one account at a time. Registering a company that is already active under another account is therefore not possible, and that account is not disclosed to you. Moving a company to your account is a transfer: contact support with the company&#39;s written authorization.  Entities that only have a fiscal code, such as non-profit associations and parishes, are registered with &#x60;fiscal_code&#x60; alone and no &#x60;vat&#x60;. When &#x60;fiscal_code&#x60; is omitted it is derived from &#x60;vat&#x60;. 
 
 ### Example
 
@@ -178,7 +178,7 @@ Name | Type | Description  | Notes
 
 Add a company
 
-Add a new company.  When the company is already registered on the platform, the request fails with &#x60;400 Bad Request&#x60; and a problem details body whose &#x60;code&#x60; member is &#x60;company_already_registered&#x60;. Branch on &#x60;code&#x60;, not on &#x60;detail&#x60;, which is localized according to the &#x60;Accept-Language&#x60; header.  **Companies** are the entities that send and receive invoices. They are automatically created from invoice data when invoices are sent or received.  A company&#39;s &#x60;vat&#x60; and &#x60;fiscal_code&#x60; are unique platform-wide, not just within your account: incoming invoices are routed to their owner by VAT number alone, so a company belongs to one account at a time. Registering a company that is already active under another account is therefore not possible, and that account is not disclosed to you. Moving a company to your account is a transfer: contact support with the company&#39;s written authorization. 
+Add a new company.  When the company is already registered on the platform, the request fails with &#x60;400 Bad Request&#x60; and a problem details body whose &#x60;code&#x60; member is &#x60;company_already_registered&#x60;. Branch on &#x60;code&#x60;, not on &#x60;detail&#x60;, which is localized according to the &#x60;Accept-Language&#x60; header.  **Companies** are the entities that send and receive invoices. They are automatically created from invoice data when invoices are sent or received.  A company&#39;s &#x60;vat&#x60; and &#x60;fiscal_code&#x60; are unique platform-wide, not just within your account: incoming invoices are routed to their owner by VAT number, or by fiscal code when the invoice has none, so a company belongs to one account at a time. Registering a company that is already active under another account is therefore not possible, and that account is not disclosed to you. Moving a company to your account is a transfer: contact support with the company&#39;s written authorization.  Entities that only have a fiscal code, such as non-profit associations and parishes, are registered with &#x60;fiscal_code&#x60; alone and no &#x60;vat&#x60;. When &#x60;fiscal_code&#x60; is omitted it is derived from &#x60;vat&#x60;. 
 
 ### Example
 
@@ -227,7 +227,7 @@ Name | Type | Description  | Notes
 
 Update a company
 
-Update an existing company.  Changing &#x60;vat&#x60; or &#x60;fiscal_code&#x60; to a value already registered on the platform fails with &#x60;400 Bad Request&#x60; and &#x60;code&#x60; &#x3D; &#x60;company_already_registered&#x60;.  **Companies** are the entities that send and receive invoices. They are automatically created from invoice data when invoices are sent or received.  A company&#39;s &#x60;vat&#x60; and &#x60;fiscal_code&#x60; are unique platform-wide, not just within your account: incoming invoices are routed to their owner by VAT number alone, so a company belongs to one account at a time. Registering a company that is already active under another account is therefore not possible, and that account is not disclosed to you. Moving a company to your account is a transfer: contact support with the company&#39;s written authorization. 
+Update an existing company.  Changing &#x60;vat&#x60; or &#x60;fiscal_code&#x60; to a value already registered on the platform fails with &#x60;400 Bad Request&#x60; and &#x60;code&#x60; &#x3D; &#x60;company_already_registered&#x60;.  **Companies** are the entities that send and receive invoices. They are automatically created from invoice data when invoices are sent or received.  A company&#39;s &#x60;vat&#x60; and &#x60;fiscal_code&#x60; are unique platform-wide, not just within your account: incoming invoices are routed to their owner by VAT number, or by fiscal code when the invoice has none, so a company belongs to one account at a time. Registering a company that is already active under another account is therefore not possible, and that account is not disclosed to you. Moving a company to your account is a transfer: contact support with the company&#39;s written authorization.  Entities that only have a fiscal code, such as non-profit associations and parishes, are registered with &#x60;fiscal_code&#x60; alone and no &#x60;vat&#x60;. When &#x60;fiscal_code&#x60; is omitted it is derived from &#x60;vat&#x60;. 
 
 ### Example
 
@@ -276,7 +276,7 @@ Name | Type | Description  | Notes
 
 Get a company by vat number
 
-Retrieve a company by its VAT number.  **Companies** are the entities that send and receive invoices. They are automatically created from invoice data when invoices are sent or received.  A company&#39;s &#x60;vat&#x60; and &#x60;fiscal_code&#x60; are unique platform-wide, not just within your account: incoming invoices are routed to their owner by VAT number alone, so a company belongs to one account at a time. Registering a company that is already active under another account is therefore not possible, and that account is not disclosed to you. Moving a company to your account is a transfer: contact support with the company&#39;s written authorization. 
+Retrieve a company by its VAT number.  **Companies** are the entities that send and receive invoices. They are automatically created from invoice data when invoices are sent or received.  A company&#39;s &#x60;vat&#x60; and &#x60;fiscal_code&#x60; are unique platform-wide, not just within your account: incoming invoices are routed to their owner by VAT number, or by fiscal code when the invoice has none, so a company belongs to one account at a time. Registering a company that is already active under another account is therefore not possible, and that account is not disclosed to you. Moving a company to your account is a transfer: contact support with the company&#39;s written authorization.  Entities that only have a fiscal code, such as non-profit associations and parishes, are registered with &#x60;fiscal_code&#x60; alone and no &#x60;vat&#x60;. When &#x60;fiscal_code&#x60; is omitted it is derived from &#x60;vat&#x60;. 
 
 ### Example
 
@@ -316,5 +316,5 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
